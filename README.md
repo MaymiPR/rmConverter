@@ -33,7 +33,7 @@ those to the server and converts the others here.
 
 - reMarkable software 3.29.1 with [xovi](https://github.com/asivery/xovi) and its qt-resource-rebuilder extension.
   Built for the Paper Pro family (`aarch64`) and reMarkable 1 and 2 (`armv7`); tested on a Paper Pro Move.
-- **USB web interface** switched on (Settings, Storage). The program hands the new document to the interface through
+- **USB web interface** switched on (Settings, Storage). The program hands the new document to reMarkable UI through
   it, on the tablet itself; no cable is needed.
 - The document on the reMarkable: one that is archived to the cloud is brought back first.
 
@@ -42,7 +42,7 @@ Ebooks and folders are not converted. A PDF locked with a password is refused, a
 ## Install
 
 rmfakecloud-rs installs it from the tablet's page (Tools, Server packages, rmConverter): it downloads this
-repository's release, checks each file against the sha256 it pins, and restarts the interface.
+repository's release, checks each file against the sha256 it pins, and restarts reMarkable UI.
 
 By hand, from a [release](https://github.com/MaymiPR/rmConverter/releases/latest), after checking the files against
 `SHA256SUMS`:
@@ -77,7 +77,7 @@ rm-convert version
 
 | What shows | Why | What to do |
 |---|---|---|
-| **rmConverter is not running** | the program does not answer and no server convert is set up | restart the interface, which runs the start hook |
+| **rmConverter is not running** | the program does not answer and no server convert is set up | restart reMarkable UI from Tools on the server's tablet page, or start xovi again, which runs the start hook |
 | **Not converted: ... switch it on in Settings, Storage** | the USB web interface is off | switch it on and convert again |
 | **Not converted: the document is in the cloud only** | the document is archived to the cloud | bring it back to the reMarkable first |
 | **Converted; the replaced documents stay in My files** | the selection changed while the convert ran | move the replaced documents to the trash by hand |

@@ -20,3 +20,4 @@ All notable changes to this project are documented here. The format follows
 
 - The tablet's messages and the start hook's unit description name rmConverter, and rmObsidian is spelled as its
   repository is.
+- The tablet's messages call the tablet's interface reMarkable UI.
