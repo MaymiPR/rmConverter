@@ -8,8 +8,8 @@
 ; With rmObsidian's menu patch and its config.qml, the server is asked first which documents it converts itself: the
 ; notes sent from the vault, whose convert changes the note, and the documents it keeps the other form of. Those go
 ; to the server as before, the others to the program. The program keeps the list, so with no Wi-Fi the last one
-; counts. When the program does not answer, every convert goes to the server; without rmObsidian a notice says the
-; converter is not running.
+; counts. When the program does not answer, every convert goes to the server; without rmObsidian a notice says
+; rmConverter is not running.
 ;
 ; Several documents: with the server's Home cloud patch (homecloud-3.29.qmd), which reads the selection. Without
 ; it the entry works on one held document.
@@ -145,7 +145,7 @@ AFFECT /qml/device/view/navigator/ActionHeader.qml
                         busy = false;
                         if (xhr.status !== 200) {
                             console.log("rm-convert: the program did not answer (" + xhr.status + ")");
-                            away(ids, to, qsTr("rmConverter is not running; restart the interface from the tablet's page"));
+                            away(ids, to, qsTr("rmConverter is not running; restart reMarkable UI from Tools"));
                             return;
                         }
                         var answer = null;
