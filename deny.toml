@@ -1,0 +1,36 @@
+# cargo-deny: the dependencies against the advisory database, the licence list and the allowed sources. CI runs it
+# (the Dependencies job); scripts/check.sh runs it where cargo-deny is installed.
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+    # the owner's dated exception, as in rmfakecloud-rs; looked at again by 2027-03-18
+    { id = "RUSTSEC-2026-0543", reason = "chrono: unmaintained notice only, no defect named; required by lopdf; review by 2027-03-18" },
+]
+
+[licenses]
+version = 2
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "Unicode-3.0",
+    "Zlib",
+    "AGPL-3.0-only",
+]
+confidence-threshold = 0.93
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+# the reMarkable formats, pinned by commit in both crates
+allow-git = ["https://github.com/MaymiPR/rmapi-rs"]
