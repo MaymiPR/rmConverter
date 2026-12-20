@@ -122,7 +122,7 @@ fn web(addr: &str, method: &str, path: &str, content_type: &str, body: &[u8]) ->
     let mut answer = Vec::new();
     let _ = stream.take(64 << 10).read_to_end(&mut answer);
     let text = String::from_utf8_lossy(&answer).to_string();
-    let status = text.split_whitespace().nth(1).and_then(|s| s.parse().ok()).ok_or_else(|| anyhow!("the tablet's interface gave no answer"))?;
+    let status = text.split_whitespace().nth(1).and_then(|s| s.parse().ok()).ok_or_else(|| anyhow!("reMarkable UI gave no answer"))?;
     Ok((status, text))
 }
 
@@ -137,7 +137,7 @@ pub fn web_upload(addr: &str, parent: &str, name: &str, rmdoc: &[u8]) -> Result<
     let (status, _) = web(addr, "POST", &format!("/documents/{parent}"), "application/json", b"")
         .map_err(|e| anyhow!("the tablet's USB web interface does not answer ({e}); switch it on in Settings, Storage"))?;
     if status != 200 {
-        bail!("the tablet's interface does not list the document's folder (it answered {status})");
+        bail!("reMarkable UI does not list the document's folder (it answered {status})");
     }
     let boundary = format!("----rmconvert{}", uuid::Uuid::new_v4().simple());
     let mut body = format!("--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{name}.rmdoc\"\r\nContent-Type: application/octet-stream\r\n\r\n").into_bytes();
@@ -146,7 +146,7 @@ pub fn web_upload(addr: &str, parent: &str, name: &str, rmdoc: &[u8]) -> Result<
     let (status, text) = web(addr, "POST", "/upload", &format!("multipart/form-data; boundary={boundary}"), &body)?;
     if !(200..300).contains(&status) {
         let said = text.rsplit("\r\n\r\n").next().unwrap_or("").trim().chars().take(120).collect::<String>();
-        bail!("the tablet's interface did not take the document (it answered {status} {said})");
+        bail!("reMarkable UI did not take the document (it answered {status} {said})");
     }
     Ok(())
 }
