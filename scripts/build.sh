@@ -5,8 +5,11 @@
 #   rm-convert.sh          xovi's start hook, as it is in tablet/convert
 #   rm-convert-3.29.qmd    the menu patch, as it is in tablet/convert
 #   SHA256SUMS             of the four
-# The bytes depend only on the commit: the toolchain is the one pinned below, the linker is the rust-lld Rust ships
-# (.cargo/config.toml), and the paths of this checkout and of Cargo's home are replaced by fixed ones. RUSTFLAGS is
+# The bytes depend only on the commit and on the build machine being x86_64 (amd64): the toolchain is the one pinned
+# below, the linker is the rust-lld Rust ships (.cargo/config.toml), and the paths of this checkout and of Cargo's
+# home are replaced by fixed ones. Cargo puts the build machine's target triple into the hash of every build script
+# unit, and from there into the metadata of each crate with a build script and of the crates above it, so an arm64
+# machine builds other bytes (seen in 20 of 92 crates); stable Cargo has no way around it. RUSTFLAGS is
 # set here and the caller's is ignored, since it would change the binaries. Needs rustup and the network: it installs
 # the pinned toolchain and its two targets when they are missing, and nothing else.
 #

@@ -13,8 +13,8 @@ All notable changes to this project are documented here. The format follows
   that runs the converter from rmfakecloud-rs is updated in place.
 - Releases publish `rm-convert` for the Paper Pro family (`rm-convert-aarch64`) and reMarkable 1 and 2
   (`rm-convert-armv7`), xovi's start hook and the menu patch, with `SHA256SUMS` and a build provenance attestation.
-- The build is reproducible: the same commit gives the same bytes on any machine, so rmfakecloud-rs can build a
-  pinned commit itself and check it against its pin.
+- The build is reproducible: the same commit gives the same bytes on any x86_64 build machine, so rmfakecloud-rs
+  can build a pinned commit itself and check it against its pin. An arm64 build machine gives other bytes.
 
 ### Changed
 
