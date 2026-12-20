@@ -158,7 +158,10 @@ jobs:
     name: Static binaries
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
@@ -171,11 +174,17 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: cargo-cross-${{ hashFiles('Cargo.lock') }}
-          restore-keys: cargo-cross-
+          key: cargo-cross-${{ matrix.runner }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-cross-${{ matrix.runner }}-
 
       - name: Build and check
         run: scripts/build.sh
+
+      # probe: the rustc lines of the program, to compare the two hosts
+      - name: Rustc lines
+        run: |
+          touch tablet/convert/src/main.rs crates/convert/src/lib.rs
+          RUSTUP_TOOLCHAIN=1.100.1 cargo build --locked --release -p rm-convert --target aarch64-unknown-linux-musl -v 2>&1 | grep -o -- '-C metadata=[0-9a-f]*\|--crate-name [a-z_]*' | paste - - | sort
 
       # the same commit built again in another folder, from an empty build folder, gives the same bytes: what
       # rmfakecloud-rs relies on when it builds a pinned commit and checks it against its pin
@@ -189,7 +198,7 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         with:
-          name: rm-convert
+          name: rm-convert-${{ matrix.runner }}
           path: dist/
           retention-days: 14
           if-no-files-found: error
