@@ -1,10 +1,10 @@
 [package]
 name = "rmconvert"
-version = "1.1.0"
+version = "1.0.0"
 edition = "2021"
 license = "AGPL-3.0-only"
-description = "A reMarkable PDF and notebook, each made from the other: the code the server and the tablet's converter share"
-repository = "https://github.com/MaymiPR/rmfakecloud-rs"
+description = "A reMarkable PDF and notebook, each made from the other: the code rmfakecloud-rs and the tablet's converter share"
+repository = "https://github.com/MaymiPR/rmConverter"
 
 [dependencies]
 anyhow = "1"

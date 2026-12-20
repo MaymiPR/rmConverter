@@ -1,0 +1,7 @@
+[workspace]
+members = ["crates/convert", "tablet/convert"]
+resolver = "2"
+
+[profile.release]
+opt-level = 2
+strip = true

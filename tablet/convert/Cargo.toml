@@ -1,10 +1,10 @@
 [package]
 name = "rm-convert"
-version = "1.1.0"
+version = "1.0.0"
 edition = "2021"
 license = "AGPL-3.0-only"
 description = "The reMarkable's own converter: a PDF as a notebook and a notebook as a PDF, made on the tablet itself"
-repository = "https://github.com/MaymiPR/rmfakecloud-rs"
+repository = "https://github.com/MaymiPR/rmConverter"
 
 [[bin]]
 name = "rm-convert"
