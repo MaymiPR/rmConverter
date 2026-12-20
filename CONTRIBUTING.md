@@ -33,8 +33,13 @@ weakness in a public issue, pull request, commit message or CHANGELOG entry.
 ## Building for the tablet
 
 `scripts/build.sh` builds `rm-convert` as static binaries (`aarch64-unknown-linux-musl`,
-`armv7-unknown-linux-musleabihf`) into `dist/`, copies the hook and the patch there, and writes `SHA256SUMS`. It
-needs the two rustup targets and Ubuntu's `gcc-aarch64-linux-gnu` and `gcc-arm-linux-gnueabihf`; CI has them.
+`armv7-unknown-linux-musleabihf`) into `dist/`, copies the hook and the patch there, and writes `SHA256SUMS`. The
+bytes depend only on the commit: the script pins the toolchain, links with the rust-lld Rust ships and replaces the
+build machine's paths. rmfakecloud-rs relies on that: it builds a pinned commit again and refuses the files unless
+their sums match its pin, and CI here builds every change twice in two folders to prove it. Raising the pinned
+toolchain changes the sums, so it is a pull request of its own. The pin is in the script, not in
+`rust-toolchain.toml`, because rustup would install a toolchain that file names on every computer that runs any cargo
+command in the checkout.
 
 ## Fuzzing
 
@@ -50,8 +55,8 @@ CHANGELOG.md to `## [x.y.z] - YYYY-MM-DD`. The release workflow builds the files
 
 ## Deviations from the standard
 
-- The local check reports the tablet build as `build=ci` instead of incomplete when the musl targets or cross
-  compilers are missing, because the maintainer's computer builds the tablet binaries through CI only.
+- The local check reports the tablet build as `build=ci` instead of incomplete when the pinned toolchain is missing,
+  because the maintainer's computer builds the tablet binaries through CI only.
 - The local check reports the dependency check as `deny=ci` when `cargo-deny` is not installed, and the fuzz run as
   `fuzz=ci` when cargo-fuzz or a nightly toolchain is missing, because the maintainer's computer gets no tools
   installed for the checks; CI builds them at fixed versions and runs them.

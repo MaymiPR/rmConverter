@@ -49,7 +49,7 @@ By hand, from a [release](https://github.com/MaymiPR/rmConverter/releases/latest
 
 | Release file | Where on the reMarkable | What it is |
 |---|---|---|
-| `rm-convert-<version>-aarch64` or `-armv7` | `/home/root/rm-convert/rm-convert` (mode 755) | the program |
+| `rm-convert-aarch64` or `rm-convert-armv7` | `/home/root/rm-convert/rm-convert` (mode 755) | the program |
 | `rm-convert.sh` | `/home/root/xovi/scripts/post-start/rm-convert.sh` (mode 755) | xovi's start hook |
 | `rm-convert-3.29.qmd` | `/home/root/xovi/exthome/qt-resource-rebuilder/rm-convert-3.29.qmd` | the menu entry |
 
