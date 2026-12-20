@@ -1,0 +1,7 @@
+# The tablet binaries are linked by the linker Rust ships, against the musl Rust ships, so no C compiler or system
+# library of the build machine goes into them.
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
+
+[target.armv7-unknown-linux-musleabihf]
+linker = "rust-lld"

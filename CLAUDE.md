@@ -10,7 +10,8 @@ its history. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 ```text
 scripts/check.sh   secrets, markdown, yaml, workflows, shell, dependencies, clippy, tests; fuzz and the tablet build
                    where the tools exist, else CI
-scripts/build.sh   rm-convert for aarch64 and armv7, the hook and the patch into dist/, with SHA256SUMS (CI runs it)
+scripts/build.sh   rm-convert for aarch64 and armv7, the hook and the patch into dist/, with SHA256SUMS, reproducibly
+                   with the toolchain it pins (CI runs it; on the maintainer's computer it would install that toolchain)
 scripts/fuzz.sh    every fuzz target in turn (CI runs it)
 ```
 
@@ -23,6 +24,9 @@ Run it before every push. It prints one `CHECK` line and exits 0 only when no st
 - A change to what the converter does has a test; a crash a fuzz target found keeps its input in `fuzz/seeds`.
 - Every public item of the library is used by rmfakecloud-rs: a breaking change to it is named in the pull request.
 - The rmapi-rs pin is the same commit in both crates and in rmfakecloud-rs.
+- rmfakecloud-rs pins this repository by commit and by the sha256 of each file `scripts/build.sh` makes, and builds
+  it again in its image: a change to the build, the toolchain pin or `.cargo/config.toml` changes those sums.
+- Never add `rust-toolchain.toml`: rustup would install its toolchain on the maintainer's computer.
 - Nothing is installed on the maintainer's computer for the checks: CI builds the tablet binaries, runs cargo-deny
   and fuzzes.
 - Before the maintainer tags a release, a pull request sets the version of both crates and renames `## [Unreleased]`

@@ -40,9 +40,11 @@ if command -v cargo-fuzz >/dev/null 2>&1 && grep -q '^nightly' <<< "$toolchains"
 else
     results+=("fuzz=ci")
 fi
-# captured before grep -q reads it, so grep cannot end rustup early under pipefail (SC2337)
-targets=$(rustup target list --installed 2>/dev/null)
-if command -v aarch64-linux-gnu-gcc >/dev/null 2>&1 && grep -q aarch64-unknown-linux-musl <<< "$targets"; then
+# the tablet build needs the toolchain scripts/build.sh pins; where it is not installed, CI builds it (asking rustup
+# about a toolchain that is missing would install it, so the list of installed ones is read instead)
+pinned=$(sed -n 's/^export RUSTUP_TOOLCHAIN=\(.*\)$/\1/p' scripts/build.sh)
+toolchains=$(rustup toolchain list 2>/dev/null)
+if grep -q "^$pinned-" <<< "$toolchains"; then
     run build cargo scripts/build.sh
 else
     results+=("build=ci")

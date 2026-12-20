@@ -1,12 +1,12 @@
 # CI: proves the code. The dependencies against the advisory database and the licence list (deny.toml), clippy with
 # zero warnings and the unit tests of both crates on the runner (no tablet needed), every fuzz target for a minute
 # (ten once a week), then rm-convert as static binaries for the tablets: aarch64 (Paper Pro family) and armv7
-# (reMarkable 1 and 2), both musl, each checked to be statically linked, kept as the run's artifacts with the hook,
-# the patch and SHA256SUMS.
+# (reMarkable 1 and 2), both musl, each checked to be static, built twice in two folders to prove the bytes depend only
+# on the commit, and kept as the run's artifacts with the hook, the patch and SHA256SUMS.
 # Trigger: pull requests, once a week (for advisories published since the last change, and the long fuzz run), and by
 # hand. On a pull request that changes only documents the jobs after "Code changed" skip themselves, so they can be
 # required checks.
-# Runners: ubuntu-24.04. The cross C compilers come from Ubuntu's own packages (for C code a dependency may build).
+# Runners: ubuntu-24.04. The tablet binaries are built with the toolchain scripts/build.sh pins and linked by rust-lld.
 # Does not: publish anything (release.yml does, on a version tag), or lint documents (lint.yml does).
 name: CI
 
@@ -165,13 +165,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Rust stable with the musl targets, and the cross compilers
-        run: |
-          rustup toolchain install stable --profile minimal && rustup default stable
-          rustup target add aarch64-unknown-linux-musl armv7-unknown-linux-musleabihf
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf
-
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
         with:
           path: |
@@ -183,6 +176,16 @@ jobs:
 
       - name: Build and check
         run: scripts/build.sh
+
+      # the same commit built again in another folder, from an empty build folder, gives the same bytes: what
+      # rmfakecloud-rs relies on when it builds a pinned commit and checks it against its pin
+      - name: The build reproduces
+        run: |
+          copy="$RUNNER_TEMP/again/rmConverter"
+          mkdir -p "$copy"
+          git ls-files -z | xargs -0 cp --parents -t "$copy"
+          (cd "$copy" && scripts/build.sh > /dev/null)
+          diff dist/SHA256SUMS "$copy/dist/SHA256SUMS"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         with:
